@@ -1,0 +1,20 @@
+name: nightly-db-backup
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: nightly-db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger backup and verify a fresh object
+        env:
+          RUN_TOKEN: ${{ secrets.RUN_TOKEN }}
+        run: bash scripts/nightly_backup.sh
